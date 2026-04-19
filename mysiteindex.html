@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Bible</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #dbeeff;
+    color: black;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.app {
+    background: #eaf4ff;
+    width: 520px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px gray;
+}
+
+h2 {
+    text-align: center;
+}
+
+.question {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f7fbff;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2d7fff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1f66cc;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.correct {
+    color: green;
+}
+
+.wrong {
+    color: red;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<h2>✝️ Quiz Biblique</h2>
+
+<form id="quiz">
+
+<!-- Q1 -->
+<div class="question">
+<p>1. Dans quelle ville Jésus est né ?</p>
+<label><input type="radio" name="q1" value="Bethléem"> Bethléem</label><br>
+<label><input type="radio" name="q1" value="Jérusalem"> Jérusalem</label><br>
+<label><input type="radio" name="q1" value="Nazareth"> Nazareth</label>
+</div>
+
+<!-- Q2 -->
+<div class="question">
+<p>2. Qui avait des visions et voulait mourir ?</p>
+<label><input type="radio" name="q2" value="Élie"> Élie</label><br>
+<label><input type="radio" name="q2" value="Moïse"> Moïse</label><br>
+<label><input type="radio" name="q2" value="David"> David</label>
+</div>
+
+<!-- Q3 -->
+<div class="question">
+<p>3. Qui a délivré les Israélites ?</p>
+<label><input type="radio" name="q3" value="Moïse"> Moïse</label><br>
+<label><input type="radio" name="q3" value="Noé"> Noé</label><br>
+<label><input type="radio" name="q3" value="Abraham"> Abraham</label>
+</div>
+
+<!-- Q4 -->
+<div class="question">
+<p>4. Quel disciple était pêcheur ?</p>
+<label><input type="radio" name="q4" value="Pierre"> Pierre</label><br>
+<label><input type="radio" name="q4" value="Paul"> Paul</label><br>
+<label><input type="radio" name="q4" value="Luc"> Luc</label>
+</div>
+
+<!-- Q5 -->
+<div class="question">
+<p>5. Qui a choisi la bonne part ?</p>
+<label><input type="radio" name="q5" value="Marie"> Marie</label><br>
+<label><input type="radio" name="q5" value="Marthe"> Marthe</label>
+</div>
+
+<!-- Q6 -->
+<div class="question">
+<p>6. Qu’est-ce que l’église pour Dieu ?</p>
+<label><input type="radio" name="q6" value="Peuple de Dieu"> Peuple de Dieu</label><br>
+<label><input type="radio" name="q6" value="Son épouse"> son épouse</label><br>
+<label><input type="radio" name="q6" value="Organisation"> Organisation</label>
+</div>
+
+<!-- Q7 -->
+<div class="question">
+<p>7. Qui a renié Jésus et combien de fois ?</p>
+<label><input type="radio" name="q7" value="Pierre 3 fois"> Pierre (3 fois)</label><br>
+<label><input type="radio" name="q7" value="Judas 1 fois"> Judas (1 fois)</label><br>
+<label><input type="radio" name="q7" value="Jean 2 fois"> Jean (2 fois)</label>
+</div>
+
+<!-- Q8 -->
+<div class="question">
+<p>8. La Bible contient combien de livres ?</p>
+<label><input type="radio" name="q8" value="66"> 66</label><br>
+<label><input type="radio" name="q8" value="50"> 50</label><br>
+<label><input type="radio" name="q8" value="72"> 72</label>
+</div>
+
+<!-- Q9 -->
+<div class="question">
+<p>9. Le verset le plus court de la Bible ?</p>
+<label><input type="radio" name="q9" value="Jean 11:35"> Jean 11:35</label><br>
+<label><input type="radio" name="q9" value="Genèse 1:1"> Genèse 1:1</label><br>
+<label><input type="radio" name="q9" value="Psaume 23:1"> Psaume 23:1</label>
+</div>
+
+<!-- Q10 -->
+<div class="question">
+<p>10. La Bible contient combien d’évangiles ?</p>
+<label><input type="radio" name="q10" value="4"> 4</label><br>
+<label><input type="radio" name="q10" value="3"> 3</label><br>
+<label><input type="radio" name="q10" value="5"> 5</label>
+</div>
+
+<button type="button" onclick="corriger()">Voir mon résultat</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function corriger() {
+
+    let reponses = {
+        q1: "Bethléem",
+        q2: "Élie",
+        q3: "Moïse",
+        q4: "Pierre",
+        q5: "Marie",
+        q6: "Son épouse",
+        q7: "Pierre 3 fois",
+        q8: "66",
+        q9: "Jean 11:35",
+        q10: "4"
+    };
+
+    let score = 0;
+    let correction = "";
+
+    for (let q in reponses) {
+        let choix = document.querySelector('input[name="'+q+'"]:checked');
+
+        if (choix) {
+            if (choix.value === reponses[q]) {
+                score++;
+                correction += "<p class='correct'>✔ " + q + " correct</p>";
+            } else {
+                correction += "<p class='wrong'>✘ " + q + " faux (bonne réponse : " + reponses[q] + ")</p>";
+            }
+        } else {
+            correction += "<p class='wrong'>✘ " + q + " non répondu (bonne réponse : " + reponses[q] + ")</p>";
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "Score : " + score + "/10<br><br>" + correction;
+}
+</script>
+
+</body>
+</html>
